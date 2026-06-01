@@ -209,7 +209,7 @@ pub mod signal_macros {
         // Safety: This creates an invalid pointer, but the pointer type
         // includes `unsafe`, which covers the safety of calling it.
         Some(unsafe {
-            core::mem::transmute::<usize, unsafe extern "C" fn(crate::ctypes::c_int)>(1)
+            core::mem::transmute::<*const u8, unsafe extern "C" fn(crate::ctypes::c_int)>(core::ptr::without_provenance::<u8>(1))
         })
     }
 }
